@@ -1,0 +1,166 @@
+{
+ "detector": {
+  "file": "detector.onnx",
+  "size": 576,
+  "threshold": 0.4,
+  "classes": [
+   "Shirt / blouse",
+   "Top / T-shirt",
+   "Jacket",
+   "Pants",
+   "Shorts",
+   "Skirt",
+   "Coat",
+   "Dress"
+  ]
+ },
+ "types": [
+  {
+   "code": "upper/tee",
+   "name": "T-shirt",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/shirt",
+   "name": "Shirt / blouse",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/jacket",
+   "name": "Jacket",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/jacket/blazer",
+   "name": "Blazer / tuxedo jacket",
+   "parent": "upper/jacket",
+   "group": "upper"
+  },
+  {
+   "code": "upper/coat",
+   "name": "Coat",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/tank",
+   "name": "Tank top / camisole",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/cardigan",
+   "name": "Cardigan",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/sweater",
+   "name": "Sweater",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "upper/hoodie",
+   "name": "Hoodie / sweatshirt",
+   "parent": null,
+   "group": "upper"
+  },
+  {
+   "code": "lower/trousers",
+   "name": "Trousers",
+   "parent": null,
+   "group": "lower"
+  },
+  {
+   "code": "lower/trousers/jeans",
+   "name": "Jeans",
+   "parent": "lower/trousers",
+   "group": "lower"
+  },
+  {
+   "code": "lower/leggings",
+   "name": "Leggings",
+   "parent": null,
+   "group": "lower"
+  },
+  {
+   "code": "lower/shorts",
+   "name": "Shorts",
+   "parent": null,
+   "group": "lower"
+  },
+  {
+   "code": "lower/sweatpants",
+   "name": "Sweatpants / track pants",
+   "parent": null,
+   "group": "lower"
+  },
+  {
+   "code": "lower/skirt",
+   "name": "Skirt",
+   "parent": null,
+   "group": "lower"
+  },
+  {
+   "code": "dress",
+   "name": "Dress",
+   "parent": null,
+   "group": "dress"
+  }
+ ],
+ "groups": {
+  "upper": "Upper body",
+  "lower": "Lower body",
+  "dress": "Dress"
+ },
+ "modes": {
+  "ensemble": {
+   "label": "4-model ensemble",
+   "members": [
+    {
+     "file": "type_r1.onnx",
+     "size": 224
+    },
+    {
+     "file": "type_r2.onnx",
+     "size": 224
+    },
+    {
+     "file": "type_r3.onnx",
+     "size": 280
+    },
+    {
+     "file": "type_r4.onnx",
+     "size": 224
+    }
+   ],
+   "temperature": 0.6245944513163858,
+   "threshold": 0.7254431247711182
+  },
+  "fast": {
+   "label": "Single model (fast)",
+   "members": [
+    {
+     "file": "type_r1.onnx",
+     "size": 224
+    }
+   ],
+   "temperature": 0.6797441092174206,
+   "threshold": 0.8239952921867371
+  }
+ },
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ]
+}

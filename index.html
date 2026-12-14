@@ -52,7 +52,27 @@
   .team a:hover { background: var(--c); border-color: var(--c); color: var(--bg); }
   footer { background: var(--ink); color: var(--bg); padding: 28px 24px; font-size: .9rem; }
   footer a { color: var(--y); }
+  .demo-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .demo-bar button { font: inherit; font-weight: 700; border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .demo-bar button[aria-pressed="true"], .demo-bar button:hover { background: var(--c); border-color: var(--c); color: var(--bg); }
+  .demo-bar button.stop { border-color: rgba(26,26,26,.35); }
+  .modes { display: flex; gap: 14px; margin-left: auto; font-weight: 700; }
+  .modes label { cursor: pointer; }
+  .modes small { color: var(--gr); }
+  .demo-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+  .stage { position: relative; background: var(--ink); border-radius: 14px; overflow: hidden; min-height: 320px; display: grid; place-items: center; }
+  .stage video, .stage img { display: block; width: 100%; height: auto; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .stage .empty { color: var(--bg); text-align: center; padding: 40px 24px; opacity: .85; }
+  #demo-status { margin: 10px 0 0; font-size: .9rem; min-height: 1.4em; }
+  #demo-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  #demo-results li { border-left: 6px solid var(--ink); padding: 8px 12px; border-radius: 0 10px 10px 0; background: rgba(26,26,26,.05); }
+  #demo-results li.g-upper { border-color: var(--c); } #demo-results li.g-lower { border-color: var(--gr); } #demo-results li.g-dress { border-color: var(--y); }
+  #demo-results .unsure { color: var(--c); font-size: .85rem; }
+  .note { font-size: .85rem; opacity: .8; margin-top: 12px; }
   @media (max-width: 760px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .modes { margin-left: 0; }
     .flow, .stats, .two { grid-template-columns: 1fr; }
     .flow { gap: 22px; }
     .bar { grid-template-columns: 1fr 56px; }
@@ -66,10 +86,44 @@
   <div class="wrap">
     <h1>Clothing<br>Categorization</h1>
     <p>Finds every garment in a photo or a live camera feed, segments it and names its type. When it is not confident, it does not guess; it reports only the main group.</p>
-    <a class="btn" href="https://github.com/emirhanoguz0/kiyafet-kategorilendirme">Source code →</a>
+    <a class="btn" href="#demo">Try the demo ↓</a> <a class="btn" style="background:transparent;border:2px solid var(--bg)" href="https://github.com/emirhanoguz0/kiyafet-kategorilendirme">Source code →</a>
     <div class="meta">İzmir Bakırçay University · Deep Learning course final project · 2026</div>
   </div>
 </header>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <p class="lead">Open your camera, a photo or a video. The models run in your browser; nothing is uploaded.</p>
+    <div class="demo-bar">
+      <button type="button" data-src="camera" aria-pressed="false">Camera</button>
+      <button type="button" data-src="photo" aria-pressed="false">Photo</button>
+      <button type="button" data-src="video" aria-pressed="false">Video</button>
+      <button type="button" data-src="stop" class="stop">Stop</button>
+      <div class="modes" role="radiogroup" aria-label="Type model">
+        <label><input type="radio" name="demo-mode" value="ensemble"> 4-model ensemble <small>(~240 MB)</small></label>
+        <label><input type="radio" name="demo-mode" value="fast" checked> Single model (fast) <small>(~107 MB)</small></label>
+      </div>
+      <input type="file" id="demo-file" hidden>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="stage" id="demo-stage">
+          <div class="empty" id="demo-empty">Choose Camera, Photo or Video to start.<br>Models are downloaded once, then cached.</div>
+          <video id="demo-video" playsinline muted hidden></video>
+          <img id="demo-img" alt="Selected photo" hidden>
+          <canvas id="demo-overlay"></canvas>
+        </div>
+        <p id="demo-status" aria-live="polite"></p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 10px">Garments</h3>
+        <ul id="demo-results"></ul>
+        <p class="note">A "?" means the model was not confident about the exact type and reports the parent class or main group instead. WebGPU is used when available; otherwise it runs on the CPU and is slower.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -141,9 +195,9 @@
 <section>
   <div class="wrap two">
     <div class="card">
-      <h3>Garment Lab</h3>
+      <h3>Speed</h3>
       <ul>
-        <li>Locally running web interface: photo upload and live camera</li>
+        <li>Local app with photo upload and live camera (PyTorch, CUDA)</li>
         <li>~0.3 s per frame (RTX 3060 Laptop)</li>
         <li>Analysis ~3 FPS, preview 30 FPS</li>
         <li>~540 MiB of GPU memory</li>
@@ -176,5 +230,7 @@
   <div class="wrap">Code: <a href="https://github.com/emirhanoguz0/kiyafet-kategorilendirme">github.com/emirhanoguz0/kiyafet-kategorilendirme</a></div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.webgpu.min.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
