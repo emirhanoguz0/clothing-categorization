@@ -1,0 +1,16 @@
+{
+  "version": "d06-subtype-routing-v1",
+  "taxonomy_version": "subtype-taxonomy-v1.0",
+  "pilot_taxonomy_version": "roadmap-v3-pilot-draft",
+  "detector_namespace": "project8-fashionpedia-v1",
+  "pilot_class_order": ["tee", "hoodie", "sweater", "cardigan"],
+  "taxonomy_class_order": ["tee", "hoodie", "sweater", "cardigan", "tank", "sweatshirt"],
+  "parent_eligibility": {
+    "top, t-shirt, sweatshirt": ["tee", "hoodie", "tank", "sweatshirt"]
+  },
+  "mask_required": false,
+  "training_ready": false,
+  "exp019_go": "PENDING",
+  "seg10_go": "PENDING",
+  "photo_stable": "PENDING"
+}

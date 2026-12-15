@@ -1,0 +1,46 @@
+{
+ "version": "c08-dinov2-ensemble-v1",
+ "model_id": "dinov2_vits14_subtype_v10b_ensemble",
+ "taxonomy_version": "class-structure-v1",
+ "combination": "equal-weight mean probability, no TTA",
+ "members": [
+  {
+   "name": "r1",
+   "checkpoint": "outputs/exp019_classifier/dinov2_vits14/dinov2s14_v10b_r1/checkpoints/best.pt",
+   "sha256": "82d48b7edca0e7b9af54ab8a9e5fea4c58349f3c814f7e2fe42905df75714899",
+   "image_size": 224,
+   "head": "linear",
+   "freeze": "last-4"
+  },
+  {
+   "name": "r2",
+   "checkpoint": "outputs/exp019_classifier/dinov2_vits14/dinov2s14_v10b_r2_last8/checkpoints/best.pt",
+   "sha256": "2d36e846ae34ce13edee4ffbfd6045778e846e3734f7681191d3706fe391ee78",
+   "image_size": 224,
+   "head": "linear",
+   "freeze": "last-8"
+  },
+  {
+   "name": "r3",
+   "checkpoint": "outputs/exp019_classifier/dinov2_vits14/dinov2s14_v10b_r3_last8_280/checkpoints/best.pt",
+   "sha256": "9d6e96abdcdc11f2416c064d905fecc1cd94a0964b2d828064ca15b6f342d151",
+   "image_size": 280,
+   "head": "linear",
+   "freeze": "last-8"
+  },
+  {
+   "name": "r4",
+   "checkpoint": "outputs/exp019_classifier/dinov2_vits14/dinov2s14_v10b_r4_last4_mlp/checkpoints/best.pt",
+   "sha256": "a4e6fae21d9acf1c2e7ec92c05d90558fec9d68355a87ae7a5f1ae9680d14bd2",
+   "image_size": 224,
+   "head": "mlp",
+   "freeze": "last-4"
+  }
+ ],
+ "temperature": 0.6245944513163858,
+ "abstain_threshold": 0.7254431247711182,
+ "abstain_threshold_strict": 0.8884531259536743,
+ "fitted_on": "calib",
+ "evidence": "evidence/gates/2026-11-10/ensemble_final/ (test macro-F1 0.832, coverage 91.8% / risk 5.9%)",
+ "training_ready": false
+}

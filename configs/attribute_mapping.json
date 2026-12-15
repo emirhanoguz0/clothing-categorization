@@ -1,0 +1,189 @@
+{
+  "num_attributes": 30,
+  "id_to_idx": {
+    "0": 0,
+    "36": 1,
+    "108": 2,
+    "115": 3,
+    "128": 4,
+    "129": 5,
+    "135": 6,
+    "136": 7,
+    "137": 8,
+    "141": 9,
+    "142": 10,
+    "143": 11,
+    "145": 12,
+    "146": 13,
+    "147": 14,
+    "149": 15,
+    "150": 16,
+    "154": 17,
+    "155": 18,
+    "225": 19,
+    "229": 20,
+    "230": 21,
+    "234": 22,
+    "295": 23,
+    "298": 24,
+    "301": 25,
+    "305": 26,
+    "311": 27,
+    "316": 28,
+    "317": 29
+  },
+  "idx_to_name": {
+    "0": "classic (t-shirt)",
+    "1": "jeans",
+    "2": "gown",
+    "3": "symmetrical",
+    "4": "straight",
+    "5": "a-line",
+    "6": "tight (fit)",
+    "7": "regular (fit)",
+    "8": "loose (fit)",
+    "9": "high waist",
+    "10": "normal waist",
+    "11": "low waist",
+    "12": "no waistline",
+    "13": "above-the-hip (length)",
+    "14": "hip (length)",
+    "15": "mini (length)",
+    "16": "above-the-knee (length)",
+    "17": "maxi (length)",
+    "18": "floor (length)",
+    "19": "single breasted",
+    "20": "zip-up",
+    "21": "fly (opening)",
+    "22": "no opening",
+    "23": "no non-textile material",
+    "24": "washed",
+    "25": "printed",
+    "26": "gathering",
+    "27": "lining",
+    "28": "no special manufacturing technique",
+    "29": "plain (pattern)"
+  },
+  "metadata": {
+    "0": {
+      "name": "classic (t-shirt)",
+      "supercategory": "nickname"
+    },
+    "36": {
+      "name": "jeans",
+      "supercategory": "nickname"
+    },
+    "108": {
+      "name": "gown",
+      "supercategory": "nickname"
+    },
+    "115": {
+      "name": "symmetrical",
+      "supercategory": "silhouette"
+    },
+    "128": {
+      "name": "straight",
+      "supercategory": "silhouette"
+    },
+    "129": {
+      "name": "a-line",
+      "supercategory": "silhouette"
+    },
+    "135": {
+      "name": "tight (fit)",
+      "supercategory": "silhouette"
+    },
+    "136": {
+      "name": "regular (fit)",
+      "supercategory": "silhouette"
+    },
+    "137": {
+      "name": "loose (fit)",
+      "supercategory": "silhouette"
+    },
+    "141": {
+      "name": "high waist",
+      "supercategory": "waistline"
+    },
+    "142": {
+      "name": "normal waist",
+      "supercategory": "waistline"
+    },
+    "143": {
+      "name": "low waist",
+      "supercategory": "waistline"
+    },
+    "145": {
+      "name": "no waistline",
+      "supercategory": "waistline"
+    },
+    "146": {
+      "name": "above-the-hip (length)",
+      "supercategory": "length"
+    },
+    "147": {
+      "name": "hip (length)",
+      "supercategory": "length"
+    },
+    "149": {
+      "name": "mini (length)",
+      "supercategory": "length"
+    },
+    "150": {
+      "name": "above-the-knee (length)",
+      "supercategory": "length"
+    },
+    "154": {
+      "name": "maxi (length)",
+      "supercategory": "length"
+    },
+    "155": {
+      "name": "floor (length)",
+      "supercategory": "length"
+    },
+    "225": {
+      "name": "single breasted",
+      "supercategory": "opening type"
+    },
+    "229": {
+      "name": "zip-up",
+      "supercategory": "opening type"
+    },
+    "230": {
+      "name": "fly (opening)",
+      "supercategory": "opening type"
+    },
+    "234": {
+      "name": "no opening",
+      "supercategory": "opening type"
+    },
+    "295": {
+      "name": "no non-textile material",
+      "supercategory": "non-textile material type"
+    },
+    "298": {
+      "name": "washed",
+      "supercategory": "textile finishing, manufacturing techniques"
+    },
+    "301": {
+      "name": "printed",
+      "supercategory": "textile finishing, manufacturing techniques"
+    },
+    "305": {
+      "name": "gathering",
+      "supercategory": "textile finishing, manufacturing techniques"
+    },
+    "311": {
+      "name": "lining",
+      "supercategory": "textile finishing, manufacturing techniques"
+    },
+    "316": {
+      "name": "no special manufacturing technique",
+      "supercategory": "textile finishing, manufacturing techniques"
+    },
+    "317": {
+      "name": "plain (pattern)",
+      "supercategory": "textile pattern"
+    }
+  }
+}

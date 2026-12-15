@@ -1,0 +1,55 @@
+{
+  "version": "crop-preprocessing-v1",
+  "manifest_version": "crop-subtype-manifest-v1",
+  "class_order": [
+    "tee",
+    "hoodie",
+    "sweater",
+    "cardigan"
+  ],
+  "crop_policy_version": "exp019-unshifted-half-open-rgb-v1",
+  "source_bbox_semantics": "NOT_VERIFIED",
+  "train_augmentation": "no-augmentation-v1",
+  "eval_augmentation": "none",
+  "profiles": {
+    "efficientnet_b0": {
+      "size": [
+        224,
+        224
+      ],
+      "interpolation": "bilinear",
+      "resize": "stretch",
+      "padding": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "dinov2_vits14": {
+      "size": [
+        224,
+        224
+      ],
+      "interpolation": "bilinear",
+      "resize": "stretch",
+      "padding": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "training_ready": false
+}

@@ -1,0 +1,813 @@
+{
+  "version": "subtype-taxonomy-v1.0",
+  "status": "APPROVED_FROZEN_FOR_RELABEL",
+  "date": "2026-10-20",
+  "task": "A02 (#15)",
+  "guideline": "docs/SUBTYPE_TAXONOMY_V1.md",
+  "hierarchy_policy": "single_label_mutually_exclusive_leaves",
+  "parent_scope": {
+    "description": "Upper-body garments routed from the detector; sweater and cardigan are separate Fashionpedia source categories not trained in the 8-class segmenter (routing: task D06).",
+    "fashionpedia_category_ids": [
+      1,
+      2,
+      3
+    ],
+    "display_names": {
+      "group": "Upper clothing",
+      "fashionpedia_1": "T-shirt group (top, t-shirt, sweatshirt)"
+    }
+  },
+  "leaves": [
+    {
+      "index": 0,
+      "id": "tee",
+      "tr": "Tişört",
+      "en": "T-shirt",
+      "definition": "Pullover jersey- or pique-knit top with sleeves of any length, no hood, no full-length front opening. A polo collar with a short placket does not change the type (collar axis).",
+      "include": [
+        "short or long sleeves",
+        "crew or V neck",
+        "printed or plain",
+        "cap sleeves",
+        "polo collar with short placket (collar=polo)"
+      ],
+      "exclude": [
+        "full-length button front (woven shirt)",
+        "visible hood",
+        "sleeveless",
+        "knit texture (sweater)"
+      ],
+      "sources": {
+        "fashionpedia_hint": {
+          "category_id": 1,
+          "attribute_id": 0,
+          "attribute": "classic (t-shirt)",
+          "ground_truth": false
+        }
+      },
+      "introduced_in": "roadmap-v3-pilot-draft"
+    },
+    {
+      "index": 1,
+      "id": "hoodie",
+      "tr": "Hoodie (kapüşonlu sweatshirt)",
+      "en": "Hoodie",
+      "definition": "Sweatshirt-fabric top (soft cotton/fleece, smooth face) whose own hood is visible; pullover or full zip.",
+      "include": [
+        "zip-up hoodie with sweatshirt fabric",
+        "pullover hoodie",
+        "hood up or down if visible"
+      ],
+      "exclude": [
+        "hooded outerwear (shell, denim, leather, puffer)",
+        "hooded knit (sweater/cardigan)",
+        "hood not visible (unknown)",
+        "hoodless sweatshirt (out_of_scope)"
+      ],
+      "sources": {
+        "fashionpedia_hint": {
+          "category_id": 1,
+          "attribute_id": 16,
+          "attribute": "hoodie",
+          "ground_truth": false
+        }
+      },
+      "introduced_in": "roadmap-v3-pilot-draft"
+    },
+    {
+      "index": 2,
+      "id": "sweater",
+      "tr": "Kazak",
+      "en": "Sweater",
+      "definition": "Pullover knitwear with visible knit/loop texture and a closed front.",
+      "include": [
+        "turtleneck knit",
+        "chunky or fine knit",
+        "hooded knit with closed front"
+      ],
+      "exclude": [
+        "front opening (cardigan)",
+        "smooth sweatshirt fabric",
+        "sleeveless knit vest"
+      ],
+      "sources": {
+        "fashionpedia": {
+          "category_id": 2,
+          "name": "sweater"
+        }
+      },
+      "introduced_in": "roadmap-v3-pilot-draft"
+    },
+    {
+      "index": 3,
+      "id": "cardigan",
+      "tr": "Hırka",
+      "en": "Cardigan",
+      "definition": "Knitwear with a front opening (buttons, zip or open front).",
+      "include": [
+        "buttoned or zipped knit",
+        "open-front knit",
+        "hooded knit with front opening"
+      ],
+      "exclude": [
+        "closed-front knit (sweater)",
+        "woven jacket or blazer",
+        "shirt or blouse"
+      ],
+      "sources": {
+        "fashionpedia": {
+          "category_id": 3,
+          "name": "cardigan"
+        }
+      },
+      "introduced_in": "roadmap-v3-pilot-draft"
+    },
+    {
+      "index": 4,
+      "id": "tank",
+      "tr": "Atlet / askılı",
+      "en": "Tank / camisole",
+      "definition": "Sleeveless top held by shoulder straps of any width (tank, camisole, spaghetti strap, halter).",
+      "include": [
+        "wide-strap tank",
+        "spaghetti-strap camisole",
+        "halter neck",
+        "sleeveless crop top"
+      ],
+      "exclude": [
+        "any sleeve including cap sleeve (tee)",
+        "strapless tube top",
+        "sleeveless collared shirt",
+        "sleeveless knit vest"
+      ],
+      "sources": {
+        "fashionpedia_hint": {
+          "category_id": 1,
+          "attribute_ids": [
+            9,
+            10,
+            11
+          ],
+          "attributes": [
+            "halter (top)",
+            "camisole",
+            "tank (top)"
+          ],
+          "ground_truth": false
+        }
+      },
+      "introduced_in": "subtype-taxonomy-v1"
+    },
+    {
+      "index": 5,
+      "id": "sweatshirt",
+      "tr": "Sweatshirt (kapüşonsuz)",
+      "en": "Sweatshirt (no hood)",
+      "definition": "Sweatshirt-fabric top (soft cotton/fleece, smooth face, usually ribbed cuffs and hem) with no hood; pullover or quarter-zip.",
+      "include": [
+        "crewneck sweatshirt",
+        "quarter-zip sweatshirt",
+        "printed or plain"
+      ],
+      "exclude": [
+        "visible hood (hoodie)",
+        "knit texture (sweater)",
+        "thin jersey T-shirt (tee)",
+        "full-length zip with hood (hoodie)"
+      ],
+      "sources": {},
+      "introduced_in": "subtype-taxonomy-v1",
+      "data_status": "DATA_LIMITED",
+      "removal_rule": "Dropped from the pilot if verified train/calibration/holdout samples are insufficient at EXP019-GO; appended last so removal does not shift other indices."
+    }
+  ],
+  "non_leaf_states": {
+    "unknown": "Garment type cannot be decided from the image (blur, occlusion, partial crop, deciding feature not visible). Not a training class; never a negative label.",
+    "out_of_scope": "Garment is clearly visible but is none of the leaves (woven shirt with full button front, blouse-like woven top, hooded outerwear, tube top, knit vest). Not a training class in v1."
+  },
+  "boundary_rules": [
+    {
+      "case": "suit jacket vs tuxedo",
+      "decision": "blazer",
+      "rule": "Plain suit jacket or sport coat = blazer; only satin/silk-faced (shiny or contrasting) lapels make tuxedo_jacket. A bow tie alone is not enough."
+    },
+    {
+      "case": "casual jacket that is not bomber",
+      "decision": "out_of_scope",
+      "rule": "Bomber needs ribbed collar, cuffs and waistband. Windbreaker, parka, varsity, field/utility, shirt jacket, puffer or fabric moto jacket are out_of_scope and displayed as 'Ceket'."
+    },
+    {
+      "case": "long-sleeve T-shirt",
+      "decision": "tee",
+      "rule": "Sleeve length does not define the type."
+    },
+    {
+      "case": "polo (collar + short placket)",
+      "decision": "leaf by body + collar=polo",
+      "rule": "Collar is independent of type: classic polo is tee, long-sleeve knit polo is sweater. Polo examples in crop Tee are kept."
+    },
+    {
+      "case": "polo collar vs shirt collar",
+      "decision": "placket length",
+      "rule": "Short placket (2-3 buttons) and soft knit collar = polo; full-length button front and stiff woven collar = shirt collar."
+    },
+    {
+      "case": "zip-up hoodie",
+      "decision": "hoodie",
+      "rule": "Fabric decides: sweatshirt fabric with own hood is hoodie regardless of zip."
+    },
+    {
+      "case": "hooded jacket or coat",
+      "decision": "out_of_scope",
+      "rule": "Outerwear fabric; a hood alone does not make a hoodie."
+    },
+    {
+      "case": "hooded knit",
+      "decision": "sweater or cardigan",
+      "rule": "Knit texture dominates the hood; front opening decides sweater vs cardigan."
+    },
+    {
+      "case": "hoodless sweatshirt",
+      "decision": "sweatshirt",
+      "rule": "Sweatshirt fabric without a hood; data-limited leaf (manual labelling)."
+    },
+    {
+      "case": "sweater vs cardigan",
+      "decision": "front opening",
+      "rule": "Opening front = cardigan; closed pullover = sweater."
+    },
+    {
+      "case": "hood not visible",
+      "decision": "unknown",
+      "rule": "Hoodie requires a visible hood belonging to the garment."
+    },
+    {
+      "case": "tee vs tank",
+      "decision": "sleeve",
+      "rule": "Any sleeve, including cap sleeve = tee; no sleeve with shoulder straps = tank."
+    },
+    {
+      "case": "strapless tube top",
+      "decision": "out_of_scope",
+      "rule": "No shoulder straps; not part of the tank definition."
+    },
+    {
+      "case": "other vs unknown",
+      "decision": "separate states",
+      "rule": "out_of_scope = visible but not a leaf; unknown = cannot decide."
+    },
+    {
+      "case": "crop top",
+      "decision": "leaf by type + length=crop",
+      "rule": "Crop is a length attribute, not a type; a crop tank is tank with length crop."
+    },
+    {
+      "case": "sweatshirt vs sweater",
+      "decision": "texture",
+      "rule": "Visible knit loops = sweater; smooth fleece/cotton face = sweatshirt."
+    },
+    {
+      "case": "sweatshirt vs tee",
+      "decision": "fabric weight",
+      "rule": "Thick fleece with ribbed cuffs/hem = sweatshirt; thin jersey = tee."
+    },
+    {
+      "case": "sweatshirt vs hoodie",
+      "decision": "hood",
+      "rule": "Visible own hood = hoodie; no hood = sweatshirt; hood possibly hidden (back view, layered) = unknown."
+    },
+    {
+      "case": "henley (buttoned placket, no collar)",
+      "decision": "tee + collar=henley",
+      "rule": "Placket without collar is a neckline feature, not a type."
+    },
+    {
+      "case": "turtleneck",
+      "decision": "leaf by body + collar=turtle",
+      "rule": "High folded neck appears on tank, sweatshirt, sweater and sports tops."
+    },
+    {
+      "case": "sports jersey",
+      "decision": "tee or tank by sleeve",
+      "rule": "Team jersey is a style; no source label in Fashionpedia."
+    },
+    {
+      "case": "blouse-like woven top without buttons",
+      "decision": "out_of_scope",
+      "rule": "Woven drapey tops in the top group are not covered by v1 leaves (crop 'Top' is a catch-all, not a leaf)."
+    }
+  ],
+  "orthogonal_attributes": {
+    "length": {
+      "values": [
+        "crop",
+        "normal",
+        "unknown"
+      ],
+      "crop": "Garment ends at or above the waist/navel; shorter than Fashionpedia above-the-hip.",
+      "unknown": "Lower edge not visible (tucked in, covered by high waistline, image cut at the waist).",
+      "status": "EXPLORATORY_PILOT",
+      "evidence": "docs/SUBTYPE_TAXONOMY_V1.md section 10"
+    },
+    "collar": {
+      "values": [
+        "polo",
+        "shirt_collar",
+        "henley",
+        "crew",
+        "v_neck",
+        "turtle",
+        "other",
+        "unknown"
+      ],
+      "polo": "Soft knit collar with a short button placket.",
+      "shirt_collar": "Stiff woven collar with a full-length button front.",
+      "status": "DEFINED_NO_MODEL",
+      "sources": "Fashionpedia neckline type (25 values) and collar part (category 28) attributes; final list fixed in M11.",
+      "evidence": "docs/SUBTYPE_TAXONOMY_V1.md section 11",
+      "display_tr": {
+        "polo": "polo yaka",
+        "shirt_collar": "gömlek yaka",
+        "henley": "henley yaka",
+        "crew": "bisiklet yaka",
+        "v_neck": "V yaka",
+        "turtle": "boğazlı / balıkçı yaka"
+      }
+    },
+    "sleeve": {
+      "values": [
+        "sleeveless",
+        "short",
+        "three_quarter",
+        "long",
+        "unknown"
+      ],
+      "display_tr": {
+        "sleeveless": "kolsuz",
+        "short": "kısa kollu",
+        "three_quarter": "3/4 kollu",
+        "long": "uzun kollu"
+      },
+      "short": "Sleeve ends at or above the elbow.",
+      "long": "Sleeve reaches the wrist.",
+      "fashionpedia_mapping": {
+        "156 sleeveless": "sleeveless",
+        "157 short (length)": "short",
+        "158 elbow-length": "short",
+        "159 three quarter (length)": "three_quarter",
+        "160 wrist-length": "long"
+      },
+      "status": "DEFINED_NO_MODEL",
+      "three_quarter": "Sleeve ends between the elbow and the wrist (mid-forearm)."
+    },
+    "cargo": {
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "display_tr": {
+        "yes": "kargo"
+      },
+      "definition": "Large external patch pockets on the thigh.",
+      "applies_to": "Lower clothing (pants, sweatpants, shorts)",
+      "sources": "Fashionpedia cargo (pants) 67, cargo (shorts), cargo (pocket) part attribute; hints only",
+      "status": "DEFINED_NO_MODEL"
+    }
+  },
+  "legacy_id_mapping": {
+    "t_shirt": {
+      "to": "tee",
+      "source": "garment_subtype_taxonomy_v1.draft / exp019_marica_subtype_guidelines_v1.draft"
+    },
+    "hoodie_sweatshirt": {
+      "to": "hoodie",
+      "condition": "hoodie when the hood is visible; hoodless v2 examples map to sweatshirt",
+      "source": "exp019_marica_pilot_taxonomy_v2.draft"
+    },
+    "crewneck_sweatshirt": {
+      "to": "sweatshirt",
+      "source": "garment_subtype_taxonomy_v1.draft"
+    },
+    "other_top": {
+      "to": "out_of_scope",
+      "source": "garment_subtype_taxonomy_v1.draft"
+    },
+    "sweater_knitwear": {
+      "to": "sweater",
+      "source": "EXP-019 pilot candidates"
+    }
+  },
+  "label_source_policy": {
+    "rule": "Source category labels are candidates; nickname attributes are hints, never ground truth. Training labels require human review (A03/A04).",
+    "evidence": "Fashionpedia val, largest 3 instances per label (outputs/a02_examples, git-ignored): 2 of 3 'hoodie' (ID 16) are not hoodies (printed T-shirt, short-sleeve hooded top); both 'polo (shirt)' (ID 1) examples are not clear polos. Train 'polo (shirt)' largest 6 are real polos (outputs/a02_examples/polo_ornekleri.jpg); hint accuracy varies by sample."
+  },
+  "contract_impact": {
+    "backward_compatible": "tank (index 4) and sweatshirt (index 5) are appended; indices 0-3 are unchanged.",
+    "pending_updates": [
+      "A05 manifest and configs/crop_preprocessing_v1.json class_order (4 classes, crop IDs 18/10/16/6) need a v2 with Tank (17) and Halter (8); sweatshirt has no crop source and needs another manifest source (manual labelling)",
+      "B01 src/subtype_models/cnn/labels.py fixes the 4-class order",
+      "C01 src/subtype_models/transformer/labels.py default leaves (4 classes)"
+    ],
+    "approval_required": "Approved 2026-10-20; shared contract updates (A05/B01/C01) remain separate tasks."
+  },
+  "part_evidence": {
+    "hood": {
+      "fashionpedia_category_id": 27,
+      "use": "Auxiliary check that a hood mask overlaps the garment for the hoodie rule; not a hoodie label by itself."
+    }
+  },
+  "candidate_leaves": [
+    {
+      "id": "henley",
+      "tr": "Henley",
+      "parent": "T-shirt group",
+      "definition": "Collarless T-shirt with a short buttoned placket.",
+      "current_mapping": "tee + collar=henley",
+      "sources": {
+        "fashionpedia_hint": {
+          "attribute_id": 3,
+          "attribute": "henley (shirt)",
+          "train": 81
+        }
+      },
+      "status": "CANDIDATE_IF_TIME_ALLOWS"
+    }
+  ],
+  "display_name_rule": {
+    "order": "[length] [collar] [type]",
+    "examples_tr": [
+      "Crop atlet",
+      "Boğazlı kazak",
+      "Polo yaka tişört",
+      "Balıkçı yaka sweatshirt",
+      "Hoodie",
+      "Kargo kot",
+      "Kargo eşofman altı"
+    ],
+    "omit": "length is written only when crop (never 'normal'); unknown values and the default collar (crew on tee/sweatshirt) are not written",
+    "owner": "E06 description layer"
+  },
+  "relabel_policy": {
+    "rule": "Source labels never map automatically to v1 leaves when they are catch-all or noisy; such samples form a relabel pool reviewed in A03/A04.",
+    "relabel_pools": [
+      {
+        "source": "crop Top (19)",
+        "train": 7270,
+        "possible_targets": [
+          "tee",
+          "tank",
+          "sweatshirt",
+          "out_of_scope",
+          "unknown"
+        ]
+      },
+      {
+        "source": "crop Jersey (12)",
+        "train": 534,
+        "possible_targets": [
+          "tee",
+          "tank"
+        ]
+      },
+      {
+        "source": "crop Henley (9)",
+        "train": 521,
+        "possible_targets": [
+          "tee (+collar=henley)"
+        ]
+      },
+      {
+        "source": "crop Turtleneck (20)",
+        "train": 99,
+        "possible_targets": [
+          "sweater",
+          "sweatshirt",
+          "tee",
+          "tank"
+        ]
+      },
+      {
+        "source": "Fashionpedia nickname hints (hoodie, polo, turtle neck, crop)",
+        "possible_targets": [
+          "any leaf or axis value after review"
+        ]
+      }
+    ],
+    "process": [
+      "model-assisted triage: a head trained on reviewed clean classes ranks pool samples per leaf",
+      "human reviewer confirms or corrects leaf + length + collar, or marks out_of_scope / unknown",
+      "only confirmed rows enter the manifest with label_source=human_relabel; unreviewed rows stay unused"
+    ]
+  },
+  "frozen_on": "2026-10-20",
+  "change_policy": "Any change after the freeze creates v1.1 with a changelog entry; existing indices are never reused or reordered.",
+  "parents": [
+    {
+      "group": "upper",
+      "fashionpedia_category_id": 0,
+      "tr": "Gömlek / bluz",
+      "subtype_leaves": null
+    },
+    {
+      "group": "upper",
+      "fashionpedia_category_id": 1,
+      "tr": "Tişört grubu",
+      "subtype_leaves": "leaves",
+      "note": "See top-level 'leaves' (tee, hoodie, sweater, cardigan, tank, sweatshirt); sweater/cardigan are Fashionpedia categories 2/3 routed into the same head (D06)."
+    },
+    {
+      "group": "upper",
+      "fashionpedia_category_id": 4,
+      "tr": "Ceket",
+      "subtype_leaves": [
+        {
+          "index": 0,
+          "id": "blazer",
+          "tr": "Blazer / takım ceketi",
+          "definition": "Tailored jacket with lapels: suit jacket and sport coat included. Lapels in the same fabric as the body.",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "blazer",
+              "train": 2900
+            }
+          }
+        },
+        {
+          "index": 1,
+          "id": "leather_jacket",
+          "tr": "Deri ceket",
+          "definition": "Jacket whose outer fabric looks like leather or suede (biker or other cut).",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "biker (jacket)",
+              "train": 1043
+            }
+          },
+          "data_status": "FASHIONPEDIA_HINT_ONLY"
+        },
+        {
+          "index": 2,
+          "id": "denim_jacket",
+          "tr": "Kot ceket",
+          "definition": "Jacket made of denim (trucker or other cut).",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "trucker (jacket)",
+              "train": 445
+            }
+          },
+          "data_status": "FASHIONPEDIA_HINT_ONLY"
+        },
+        {
+          "index": 3,
+          "id": "tuxedo_jacket",
+          "tr": "Smokin (parlak yakalı resmi ceket)",
+          "definition": "Formal tailored jacket whose lapels are faced with shiny satin/silk (or contrasting fabric); usually worn with a bow tie. A plain suit jacket is blazer.",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "tuxedo (jacket)",
+              "train": 424
+            }
+          },
+          "data_status": "FASHIONPEDIA_HINT_ONLY"
+        },
+        {
+          "index": 4,
+          "id": "bomber",
+          "tr": "Bomber ceket",
+          "definition": "Short casual jacket with ribbed collar, cuffs and waistband, usually zipped; nylon, satin or suede. Other casual jackets (parka, windbreaker, varsity, field/utility, shirt jacket, puffer, moto in fabric) are out_of_scope and shown as 'Ceket'.",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "bomber (jacket)",
+              "train": 322
+            }
+          }
+        },
+        {
+          "index": 5,
+          "id": "track_jacket",
+          "tr": "Eşofman üstü",
+          "definition": "Zipped sportswear jacket in synthetic/technical fabric, stand collar, often side stripes.",
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "track (jacket)",
+              "train": 238
+            }
+          },
+          "data_status": "FASHIONPEDIA_HINT_ONLY"
+        }
+      ],
+      "other_jackets": "puffer, safari, varsity etc. → out_of_scope (display: 'Ceket')"
+    },
+    {
+      "group": "upper",
+      "fashionpedia_category_id": 9,
+      "tr": "Mont / kaban",
+      "subtype_leaves": null
+    },
+    {
+      "group": "lower",
+      "fashionpedia_category_id": 6,
+      "tr": "Pantolon segmenter sınıfı (Alt giyim)",
+      "subtype_leaves": [
+        {
+          "index": 0,
+          "id": "jeans",
+          "tr": "Kot",
+          "display_path": [
+            "Lower clothing",
+            "Pants",
+            "Kot"
+          ],
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "jeans",
+              "train": 3764
+            }
+          }
+        },
+        {
+          "index": 1,
+          "id": "leggings",
+          "tr": "Tayt",
+          "display_path": [
+            "Lower clothing",
+            "Tayt"
+          ],
+          "sources": {
+            "fashionpedia_hint": {
+              "attribute": "leggings",
+              "train": 1787
+            }
+          }
+        },
+        {
+          "index": 2,
+          "id": "sweatpants",
+          "tr": "Eşofman altı",
+          "display_path": [
+            "Lower clothing",
+            "Sweatpants"
+          ],
+          "sources": {
+            "fashionpedia_hint": {
+              "attributes": [
+                "sweatpants",
+                "track (pants)"
+              ],
+              "train": 148
+            }
+          },
+          "note": "joggers, sweatpants and track pants merged"
+        },
+        {
+          "index": 3,
+          "id": "tailored_trousers",
+          "tr": "Kumaş/keten pantolon",
+          "display_path": [
+            "Lower clothing",
+            "Pants",
+            "Fabric/linen"
+          ],
+          "sources": {
+            "relabel_pool": "Fashionpedia pants without nickname (~5k) and crop Chinos (374); linen trousers included"
+          },
+          "data_status": "DATA_LIMITED",
+          "definition": "Woven-fabric trousers that are not denim, leggings or sweatpants: tailored/dress trousers, chinos and linen trousers. Linen is a fabric, not a separate type (merged 23.10.2026)."
+        }
+      ],
+      "other_pants": "trousers that fit none of the leaves → out_of_scope (display: 'Pants')",
+      "note": "The segmenter detects all of these as 'pants'; one head predicts the five leaves and the display hierarchy below is shown to the user."
+    },
+    {
+      "group": "lower",
+      "fashionpedia_category_id": 7,
+      "tr": "Şort",
+      "subtype_leaves": null
+    },
+    {
+      "group": "lower",
+      "fashionpedia_category_id": 8,
+      "tr": "Etek",
+      "subtype_leaves": null
+    },
+    {
+      "group": "full",
+      "fashionpedia_category_id": 10,
+      "tr": "Elbise",
+      "subtype_leaves": null,
+      "note": "Fashionpedia dress nicknames (sheath, shift, skater, bodycon, tunic…) are combinations of fit/silhouette/length/fabric/strap attributes and overlap visually; expressed through axes and the attribute model instead of leaves."
+    },
+    {
+      "group": "lower",
+      "fashionpedia_category_id": null,
+      "tr": "Tayt / Eşofman altı",
+      "note": "Display-level classes under Lower clothing; detected as segmenter class 6 (pants) and predicted by the pants head (indices 1, 2).",
+      "subtype_leaves": null
+    }
+  ],
+  "dress_skirt_length_display": {
+    "source": "existing attribute model length values (DINOv2 30 / EfficientNet 19)",
+    "short_tr": "kısa",
+    "short_from": [
+      "micro (length)",
+      "mini (length)",
+      "above-the-knee (length)"
+    ],
+    "long_tr": "uzun",
+    "long_from": [
+      "maxi (length)",
+      "floor (length)"
+    ],
+    "unwritten": [
+      "knee (length)",
+      "below the knee (length)",
+      "midi",
+      "unknown"
+    ],
+    "note": "Attribute scores are not calibrated; length is only written above a calibrated threshold (F05)."
+  },
+  "labelling_form": [
+    {
+      "field": "parent",
+      "values": "8 Fashionpedia parents + sweater + cardigan"
+    },
+    {
+      "field": "subtype",
+      "values": "parent-specific leaves / out_of_scope / unknown; empty for parents without leaves"
+    },
+    {
+      "field": "out_of_scope_reason",
+      "values": [
+        "shirt",
+        "blouse",
+        "outerwear",
+        "tube_top",
+        "knit_vest",
+        "other_jacket",
+        "other_pants",
+        "other"
+      ]
+    },
+    {
+      "field": "length_top",
+      "values": [
+        "crop",
+        "unknown"
+      ],
+      "empty_means": "normal",
+      "applies_to": "upper"
+    },
+    {
+      "field": "collar",
+      "values": [
+        "polo",
+        "shirt_collar",
+        "henley",
+        "crew",
+        "v_neck",
+        "turtle",
+        "other",
+        "unknown"
+      ],
+      "applies_to": "upper, dress"
+    },
+    {
+      "field": "sleeve",
+      "values": [
+        "sleeveless",
+        "short",
+        "three_quarter",
+        "long",
+        "unknown"
+      ],
+      "applies_to": "upper, dress"
+    },
+    {
+      "field": "hood",
+      "values": [
+        "yes",
+        "no",
+        "not_visible"
+      ],
+      "applies_to": "T-shirt group, jacket, coat"
+    },
+    {
+      "field": "cargo",
+      "values": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "applies_to": "Lower clothing"
+    }
+  ],
+  "groups_tr": {
+    "upper": "Üst giyim",
+    "lower": "Alt giyim",
+    "full": "Tek parça"
+  },
+  "approved_on": "2026-10-20",
+  "approved_by": "team approval reported by Emirhan (issue #15)"
+}

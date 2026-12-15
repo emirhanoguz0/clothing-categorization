@@ -1,0 +1,22 @@
+{
+ "version": "c08-dinov2-ensemble-v1",
+ "model_id": "dinov2_vits14_subtype_v10b_ensemble",
+ "taxonomy_version": "class-structure-v1",
+ "combination": "single model r1 (fast mode)",
+ "members": [
+  {
+   "name": "r1",
+   "checkpoint": "outputs/exp019_classifier/dinov2_vits14/dinov2s14_v10b_r1/checkpoints/best.pt",
+   "sha256": "82d48b7edca0e7b9af54ab8a9e5fea4c58349f3c814f7e2fe42905df75714899",
+   "image_size": 224,
+   "head": "linear",
+   "freeze": "last-4"
+  }
+ ],
+ "temperature": 0.6797441092174206,
+ "abstain_threshold": 0.8239952921867371,
+ "abstain_threshold_strict": 0.9248941540718079,
+ "fitted_on": "calib",
+ "evidence": "evidence/gates/2026-11-09/c07_ood_r1/ (val coverage 87.7% / risk 5.2%; r1 test macro-F1 0.817)",
+ "training_ready": false
+}

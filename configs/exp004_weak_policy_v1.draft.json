@@ -1,0 +1,182 @@
+{
+  "version": "exp004-category-proposal-weak-v1",
+  "training_ready": false,
+  "human_verified": false,
+  "base_dataset_contract_sha256": "7c1351c224519b23c23414598ac22a7af3e8a7c3d4147451aa3aa18e12bb977c",
+  "attribute_ids": [
+    136,
+    135,
+    128,
+    137,
+    146,
+    154,
+    149,
+    147,
+    142,
+    141,
+    143,
+    229,
+    225,
+    230,
+    234,
+    317,
+    325,
+    328,
+    322
+  ],
+  "category_proposals": {
+    "136": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      9
+    ],
+    "135": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      9
+    ],
+    "128": [
+      6,
+      8,
+      9,
+      10
+    ],
+    "137": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      9
+    ],
+    "146": [
+      0,
+      1,
+      4,
+      9
+    ],
+    "154": [
+      6,
+      8,
+      9,
+      10
+    ],
+    "149": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "147": [
+      0,
+      1,
+      4,
+      9
+    ],
+    "142": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "141": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "143": [
+      6,
+      7,
+      8,
+      10
+    ],
+    "229": [
+      0,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "225": [
+      0,
+      4,
+      9,
+      10
+    ],
+    "230": [
+      6,
+      7,
+      8
+    ],
+    "234": [
+      6,
+      7,
+      8,
+      10
+    ],
+    "317": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "325": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "328": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "322": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "positive_source": "fashionpedia_explicit_attribute_id",
+  "hypothetical_negative_source": "unlisted_in_primary_category_proposal_not_verified",
+  "unknown_source": "unlisted_outside_category_proposal",
+  "reliable_negatives": 0,
+  "warning": "Hypothetical negatives are category assumptions, not trusted or human-verified labels.",
+  "review_sample_binding_sha256": "0149a0b2773d8dc862f57badae4691f8f0aeab84f12c581c8d2a01eaf069f5b8",
+  "review_seed": 42
+}

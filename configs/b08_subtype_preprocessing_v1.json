@@ -1,0 +1,18 @@
+{
+  "version": "b08-v10b-subtype-preprocessing-v1",
+  "taxonomy_version": "class-structure-v1",
+  "model": "efficientnet_b0",
+  "crop_policy_version": "f01-xyxy-floor-ceil-clamp-half-open-rgb-v1",
+  "crop_policy": "F01 detector bbox_xyxy (half-open pixel coordinates) -> floor(x1,y1), ceil(x2,y2), clamp to image -> PIL RGB crop. A v10b package one-based inclusive bbox (x1,y1,x2,y2) maps to the same half-open box (x1-1,y1-1,x2,y2) used in training.",
+  "training_crop_reference": "src/garment_classifier/data.py:crop_box (one-based inclusive -> half-open)",
+  "profile": {
+    "size": [224, 224],
+    "interpolation": "bilinear",
+    "resize": "stretch",
+    "padding": false,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "dtype": "float32"
+  },
+  "training_ready": false
+}

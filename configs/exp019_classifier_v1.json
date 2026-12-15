@@ -1,0 +1,63 @@
+{
+  "version": "exp019-classifier-v1",
+  "status": "INFRASTRUCTURE_ONLY_TRAINING_NOT_RUN",
+  "scope": "Local non-commercial course pilot (issue #108, 30.10.2026 comment). Does not change training_ready, PHOTO-STABLE or webcam decisions.",
+  "class_structure": {
+    "config": "configs/class_structure_v1.json",
+    "version": "class-structure-v1",
+    "head": "flat softmax over all 18 codes in class_structure_v1 order; a parent code (upper/jacket, lower/trousers) means 'subclass unknown/generic' as in the class structure doc",
+    "inactive_classes": "codes with zero usable train rows get no training example and are masked out of predictions; reported as NOT_SUPPORTED (crop: upper/jacket/denim, upper/jacket/leather)"
+  },
+  "data": {
+    "contract": "crop-v10b-classifier-data-v1",
+    "package": "crop_v10b (Emirhan, 31.10.2026)",
+    "default_root": "data/classifier_v10b",
+    "files": {
+      "labels.csv": ["image", "split", "source_label", "label", "status", "dino", "siglip"],
+      "bbox.csv": ["image", "x1", "y1", "x2", "y2"],
+      "split.csv": ["image", "split"],
+      "uncertain.csv": ["image", "split"]
+    },
+    "usable_statuses": ["human_keep", "human_relabel", "auto_keep", "auto_relabel"],
+    "excluded_statuses": ["pending", "needs_review", "human_exclude"],
+    "unknown_status_policy": "excluded and counted",
+    "empty_label_policy": "excluded and counted",
+    "uncertain_csv_policy": "rows listed in uncertain.csv are excluded unless the status is a human decision",
+    "provenance_groups": {
+      "human": ["human_keep", "human_relabel"],
+      "auto_keep": ["auto_keep"],
+      "auto_relabel": ["auto_relabel"]
+    },
+    "label_noise_note": "auto_relabel ~78% correct on 96 random val/calib/test cards; evaluation splits still contain roughly 10-20% wrong labels. Metrics are against noisy labels and are reported separately per provenance group.",
+    "bbox": "one-based inclusive; crop box (x1-1, y1-1, x2, y2), clamped to the image",
+    "splits": {
+      "train": "training only",
+      "val": "model selection, early stopping, hyperparameter tuning",
+      "calib": "reserved; never read by training",
+      "test": "final evaluation only; never read by training"
+    }
+  },
+  "preprocessing": {
+    "eval": "RGB crop -> stretch resize 224x224 bilinear -> ImageNet mean/std (same as A05 crop_preprocessing_v1 profiles)",
+    "train_augment_light": "RandomResizedCrop(224, scale 0.75-1.0, ratio 0.75-1.33) + horizontal flip + ColorJitter(0.2, 0.2, 0.1)",
+    "train_augment_none": "same as eval"
+  },
+  "models": {
+    "efficientnet_b0": {
+      "source": "torchvision.models.efficientnet_b0, IMAGENET1K_V1 (downloaded by torchvision on the first real run, or --backbone-weights local state dict)",
+      "feature_dim": 1280,
+      "defaults": {"batch_size": 64, "epochs": 30, "lr": 0.001, "backbone_lr": 0.0002, "weight_decay": 0.0001, "freeze": "none", "patience": 5}
+    },
+    "dinov2_vits14": {
+      "source": "torch.hub facebookresearch/dinov2 dinov2_vits14 (downloaded on the first real run, or --dinov2-repo + --backbone-weights local)",
+      "feature_dim": 384,
+      "defaults": {"batch_size": 64, "epochs": 20, "lr": 0.001, "backbone_lr": 0.00002, "weight_decay": 0.05, "freeze": "last-4-blocks-trainable", "patience": 4}
+    }
+  },
+  "selection_metric": "val macro_f1 over active classes with val support",
+  "checkpoint_format": "exp019-garment-classifier-ckpt-v1",
+  "results": {
+    "efficientnet_b0": "NOT_RUN",
+    "dinov2_vits14": "NOT_RUN"
+  }
+}

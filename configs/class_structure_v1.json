@@ -1,0 +1,176 @@
+{
+  "version": "class-structure-v1",
+  "status": "TEAM_ACCEPTED_2026-10-29",
+  "owner": "emirhanoguz0",
+  "doc": "docs/CLASS_STRUCTURE_2026-10-29.md",
+  "change_rule": "Any change to this structure, its codes, names or source mappings needs Emirhan's explicit approval in issue #108 before work starts.",
+  "classes": [
+    {
+      "code": "upper/tee",
+      "en": "T-shirt",
+      "tr": "Tişört"
+    },
+    {
+      "code": "upper/shirt",
+      "en": "Shirt / blouse",
+      "tr": "Gömlek / bluz"
+    },
+    {
+      "code": "upper/jacket",
+      "en": "Jacket",
+      "tr": "Ceket"
+    },
+    {
+      "code": "upper/jacket/denim",
+      "en": "Denim jacket",
+      "tr": "Kot ceket"
+    },
+    {
+      "code": "upper/jacket/leather",
+      "en": "Leather jacket",
+      "tr": "Deri ceket"
+    },
+    {
+      "code": "upper/jacket/blazer",
+      "en": "Blazer / tuxedo jacket",
+      "tr": "Blazer / smokin"
+    },
+    {
+      "code": "upper/coat",
+      "en": "Coat",
+      "tr": "Mont / kaban"
+    },
+    {
+      "code": "upper/tank",
+      "en": "Tank top / camisole",
+      "tr": "Atlet / askılı"
+    },
+    {
+      "code": "upper/cardigan",
+      "en": "Cardigan",
+      "tr": "Hırka"
+    },
+    {
+      "code": "upper/sweater",
+      "en": "Sweater",
+      "tr": "Kazak"
+    },
+    {
+      "code": "upper/hoodie",
+      "en": "Hoodie / sweatshirt",
+      "tr": "Hoodie / sweatshirt"
+    },
+    {
+      "code": "lower/trousers",
+      "en": "Trousers",
+      "tr": "Pantolon"
+    },
+    {
+      "code": "lower/trousers/jeans",
+      "en": "Jeans",
+      "tr": "Kot pantolon"
+    },
+    {
+      "code": "lower/leggings",
+      "en": "Leggings",
+      "tr": "Tayt"
+    },
+    {
+      "code": "lower/shorts",
+      "en": "Shorts",
+      "tr": "Şort"
+    },
+    {
+      "code": "lower/sweatpants",
+      "en": "Sweatpants / track pants",
+      "tr": "Eşofman"
+    },
+    {
+      "code": "lower/skirt",
+      "en": "Skirt",
+      "tr": "Etek"
+    },
+    {
+      "code": "dress",
+      "en": "Dress",
+      "tr": "Elbise"
+    }
+  ],
+  "groups": {
+    "upper": {
+      "en": "Upper body",
+      "tr": "Üst"
+    },
+    "lower": {
+      "en": "Lower body",
+      "tr": "Alt"
+    },
+    "dress": {
+      "en": "Dress",
+      "tr": "Elbise"
+    }
+  },
+  "fashionpedia_2020": {
+    "approved": "Emirhan 31.10.2026",
+    "note": "Category gives the class; a nickname attribute refines it within the same group. 'upper' = top/t-shirt/sweatshirt without a nickname: class decided by the model check. trucker/biker are proxies for denim/leather jackets and must be checked.",
+    "categories": {
+      "shirt, blouse": "upper/shirt",
+      "top, t-shirt, sweatshirt": "upper",
+      "sweater": "upper/sweater",
+      "cardigan": "upper/cardigan",
+      "jacket": "upper/jacket",
+      "coat": "upper/coat",
+      "pants": "lower/trousers",
+      "shorts": "lower/shorts",
+      "skirt": "lower/skirt",
+      "dress": "dress"
+    },
+    "nicknames": {
+      "hoodie": "upper/hoodie",
+      "tank (top)": "upper/tank",
+      "camisole": "upper/tank",
+      "halter (top)": "upper/tank",
+      "classic (t-shirt)": "upper/tee",
+      "ringer (t-shirt)": "upper/tee",
+      "raglan (t-shirt)": "upper/tee",
+      "henley (shirt)": "upper/tee",
+      "polo (shirt)": "upper/tee",
+      "peasant (top)": "upper/shirt",
+      "smock (top)": "upper/shirt",
+      "tunic (top)": "upper/shirt",
+      "blazer": "upper/jacket/blazer",
+      "tuxedo (jacket)": "upper/jacket/blazer",
+      "trucker (jacket)": "upper/jacket/denim",
+      "biker (jacket)": "upper/jacket/leather",
+      "puffer (jacket)": "upper/coat",
+      "pea (jacket)": "upper/coat",
+      "anorak": "upper/coat",
+      "jeans": "lower/trousers/jeans",
+      "leggings": "lower/leggings",
+      "sweatpants": "lower/sweatpants",
+      "track (pants)": "lower/sweatpants"
+    },
+    "excluded_nicknames": {
+      "tube (top)": "No shoulder straps: not a tank top"
+    },
+    "excluded_categories": [
+      "vest",
+      "jumpsuit",
+      "cape",
+      "tights, stockings",
+      "leg warmer",
+      "glasses",
+      "hat",
+      "headband, head covering, hair accessory",
+      "tie",
+      "glove",
+      "watch",
+      "belt",
+      "sock",
+      "shoe",
+      "bag, wallet",
+      "scarf",
+      "umbrella"
+    ]
+  }
+}

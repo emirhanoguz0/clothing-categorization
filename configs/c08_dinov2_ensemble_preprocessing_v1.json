@@ -1,0 +1,18 @@
+{
+  "version": "c08-v10b-dinov2-ensemble-preprocessing-v1",
+  "taxonomy_version": "class-structure-v1",
+  "model": "dinov2_vits14 ensemble (r1, r2, r3, r4)",
+  "crop_policy_version": "f01-xyxy-floor-ceil-clamp-half-open-rgb-v1",
+  "crop_policy": "Same crop as B08: F01 detector bbox_xyxy (half-open) -> floor(x1,y1), ceil(x2,y2), clamp -> PIL RGB crop; v10b one-based inclusive boxes map to (x1-1,y1-1,x2,y2) as in training.",
+  "profile": {
+    "size_by_member": {"r1": [224, 224], "r2": [224, 224], "r3": [280, 280], "r4": [224, 224]},
+    "interpolation": "bilinear",
+    "resize": "stretch",
+    "padding": false,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "dtype": "float32",
+    "combination": "equal-weight mean of member softmax probabilities"
+  },
+  "training_ready": false
+}
