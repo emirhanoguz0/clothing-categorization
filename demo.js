@@ -14,6 +14,10 @@
   const state = { meta: null, det: null, types: {}, mode: "fast", source: null, running: false, busy: false, stream: null };
 
   ort.env.wasm.wasmPaths = ORT_DIST;
+
+  // Every ONNX Runtime call (loading or inference) goes through this one queue, so two loads or two runs never overlap.
+  let gate = Promise.resolve();
+  function exclusive(fn) { const p = gate.then(fn); gate = p.catch(() => {}); return p; }
   const status = (t) => { ui.status.textContent = t; };
 
   // ---------- model loading (cached in the browser after the first visit) ----------
@@ -37,16 +41,23 @@
     const buf = new Uint8Array(got);
     let o = 0;
     for (const p of parts) { buf.set(p, o); o += p.length; }
-    if (cache) await cache.put(url, new Response(buf));
+    if (cache) await cache.put(url, new Response(buf)).catch((e) => console.warn("Model not cached:", e)); // private mode / full disk
     return buf;
   }
 
-  let useGpu = "gpu" in navigator && !new URLSearchParams(location.search).has("cpu"); // ?cpu forces the CPU backend
-  async function makeSession(bytes) {
+  // Pick the backend once: WebGPU if the browser has a usable adapter, otherwise CPU (WASM) in a worker so the page stays responsive.
+  let useGpu = null;
+  async function pickBackend() {
+    if (useGpu !== null) return;
+    useGpu = !new URLSearchParams(location.search).has("cpu") && !!(await navigator.gpu?.requestAdapter().catch(() => null)); // ?cpu forces CPU
+    if (!useGpu) ort.env.wasm.proxy = true;
+  }
+  async function makeSession(file, label) {
+    const bytes = await fetchModel(file, label);
     for (const ep of useGpu ? ["webgpu", "wasm"] : ["wasm"]) {
       try {
         const s = await ort.InferenceSession.create(bytes, { executionProviders: [ep] });
-        return { s, ep, bytes };
+        return { s, ep, file, label };
       } catch (e) { console.warn(ep, "failed:", e); }
     }
     throw new Error("No ONNX Runtime backend could load the model");
@@ -59,18 +70,19 @@
       if (h.ep !== "webgpu") throw e;
       console.warn("WebGPU run failed, switching to CPU:", e);
       useGpu = false;
-      for (const x of [state.det, ...Object.values(state.types)]) Object.assign(x, await makeSession(x.bytes));
+      for (const x of [state.det, ...Object.values(state.types)]) { await x.s.release(); Object.assign(x, await makeSession(x.file, x.label)); }
       return await h.s.run(feeds);
     }
   }
 
   async function ensureModels() {
+    await pickBackend();
     if (!state.meta) state.meta = await (await fetch("models/meta.json")).json();
     const m = state.meta;
-    if (!state.det) state.det = await makeSession(await fetchModel(m.detector.file, "garment detector"));
+    if (!state.det) state.det = await makeSession(m.detector.file, "garment detector");
     for (const [i, mem] of m.modes[state.mode].members.entries()) {
       if (!state.types[mem.file]) {
-        state.types[mem.file] = await makeSession(await fetchModel(mem.file, `type model ${i + 1}/${m.modes[state.mode].members.length}`));
+        state.types[mem.file] = await makeSession(mem.file, `type model ${i + 1}/${m.modes[state.mode].members.length}`);
       }
     }
   }
@@ -175,7 +187,8 @@
       : "<li>No garment found.</li>";
   }
 
-  async function analyze(src) {
+  const analyze = (src) => exclusive(() => analyzeNow(src));
+  async function analyzeNow(src) {
     const [w, h] = dims(src);
     if (!w || !h) return;
     const t0 = performance.now();
@@ -196,7 +209,7 @@
   }
 
   async function prepare() {
-    try { await ensureModels(); return true; }
+    try { await exclusive(ensureModels); return true; }
     catch (e) { status("Could not load the models: " + e.message); console.error(e); return false; }
   }
 
@@ -230,12 +243,7 @@
     if (!(await prepare())) return;
     const url = URL.createObjectURL(file);
     ui.empty.hidden = true;
-    if (file.type.startsWith("video/")) {
-      select("video");
-      ui.video.src = url; ui.video.loop = true; ui.video.hidden = false;
-      await ui.video.play();
-      state.running = true; loop();
-    } else {
+    {
       select("photo");
       await new Promise((ok, fail) => { ui.img.onload = ok; ui.img.onerror = () => fail(new Error("Cannot read this image")); ui.img.src = url; });
       ui.img.hidden = false;
@@ -253,9 +261,11 @@
 
   document.querySelector('[data-src="camera"]').addEventListener("click", startCamera);
   document.querySelector('[data-src="photo"]').addEventListener("click", () => { ui.file.accept = "image/*"; ui.file.click(); });
-  document.querySelector('[data-src="video"]').addEventListener("click", () => { ui.file.accept = "video/*"; ui.file.click(); });
   document.querySelector('[data-src="stop"]').addEventListener("click", () => { stopAll(); select(null); status("Stopped."); });
-  ui.file.addEventListener("change", () => { if (ui.file.files[0]) openFile(ui.file.files[0]); ui.file.value = ""; });
+  ui.file.addEventListener("change", () => {
+    const f = ui.file.files[0]; ui.file.value = "";
+    if (f && f.type.startsWith("image/")) openFile(f); else if (f) status("Please choose an image file.");
+  });
   document.querySelectorAll('input[name="demo-mode"]').forEach((r) => r.addEventListener("change", async () => {
     state.mode = r.value;
     if (!ui.empty.hidden) {

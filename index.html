@@ -85,8 +85,8 @@
 <header>
   <div class="wrap">
     <h1>Clothing<br>Categorization</h1>
-    <p>Finds every garment in a photo or a live camera feed, segments it and names its type. When it is not confident, it does not guess; it reports only the main group.</p>
-    <a class="btn" href="#demo">Try the demo ↓</a> <a class="btn" style="background:transparent;border:2px solid var(--bg)" href="https://github.com/emirhanoguz0/clothing-categorization">Source code →</a>
+    <p>Upload a photo or open your camera: every garment is found, segmented and named. When the model is not confident, it reports only the main group instead of guessing.</p>
+    <a class="btn" href="https://github.com/emirhanoguz0/clothing-categorization">Results &amp; source code →</a>
     <div class="meta">İzmir Bakırçay University · Deep Learning course final project · 2026</div>
   </div>
 </header>
@@ -94,11 +94,10 @@
 <section id="demo">
   <div class="wrap">
     <h2>Try it</h2>
-    <p class="lead">Open your camera, a photo or a video. The models run in your browser; nothing is uploaded.</p>
+    <p class="lead">The models run in your browser; nothing is uploaded.</p>
     <div class="demo-bar">
-      <button type="button" data-src="camera" aria-pressed="false">Camera</button>
-      <button type="button" data-src="photo" aria-pressed="false">Photo</button>
-      <button type="button" data-src="video" aria-pressed="false">Video</button>
+      <button type="button" data-src="photo" aria-pressed="false">Upload photo</button>
+      <button type="button" data-src="camera" aria-pressed="false">Live camera</button>
       <button type="button" data-src="stop" class="stop">Stop</button>
       <div class="modes" role="radiogroup" aria-label="Type model">
         <label><input type="radio" name="demo-mode" value="ensemble"> 4-model ensemble <small>(~240 MB)</small></label>
@@ -109,7 +108,7 @@
     <div class="demo-grid">
       <div>
         <div class="stage" id="demo-stage">
-          <div class="empty" id="demo-empty">Choose Camera, Photo or Video to start.<br>Models are downloaded once, then cached.</div>
+          <div class="empty" id="demo-empty">Upload a photo or start the live camera.<br>Models are downloaded once, then cached.</div>
           <video id="demo-video" playsinline muted hidden></video>
           <img id="demo-img" alt="Selected photo" hidden>
           <canvas id="demo-overlay"></canvas>
@@ -125,112 +124,11 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lead">Finding a garment and recognizing its type are two separate jobs. The garment is detected and cropped first; the type model then looks only at that crop.</p>
-    <div class="flow">
-      <div class="step"><b>Detection</b><span>RF-DETR Seg Small: mask and box for 8 garment classes</span></div>
-      <div class="step"><b>Cropping</b><span>Each garment is cut out as its own image</span></div>
-      <div class="step"><b>Type</b><span>Ensemble of 4 × DINOv2 ViT-S/14, 16 types</span></div>
-      <div class="step"><b>Calibration</b><span>Temperature scaling (T = 0.625) makes confidence match reality</span></div>
-      <div class="step"><b>Decision</b><span>Below 0.725 confidence, the main group is reported instead of a type</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Test results</h2>
-    <p class="lead">On a test set the type model never saw.</p>
-    <div class="stats">
-      <div class="stat"><strong>90.9%</strong><span>accuracy</span></div>
-      <div class="stat"><strong>0.832</strong><span>macro-F1</span></div>
-      <div class="stat"><strong>5.9%</strong><span>error where it decides (9.1% without threshold)</span></div>
-      <div class="stat"><strong>0.019</strong><span>calibration error (0.155 before)</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Choosing the type model</h2>
-    <p class="lead">Two backbones and several training setups were compared on the same data (validation macro-F1). Averaging four DINOv2 models gave the best result.</p>
-    <div class="bars">
-      <div class="bar"><span>EfficientNet-B0, frozen</span><i style="width:70.3%"></i><em>0,703</em></div>
-      <div class="bar"><span>DINOv2, frozen</span><i style="width:76.9%"></i><em>0,769</em></div>
-      <div class="bar"><span>EfficientNet-B0, fine-tuned</span><i style="width:79.0%"></i><em>0,790</em></div>
-      <div class="bar"><span>DINOv2, frozen + MLP</span><i style="width:82.2%"></i><em>0,822</em></div>
-      <div class="bar"><span>DINOv2, fine-tuned</span><i style="width:82.8%"></i><em>0,828</em></div>
-      <div class="bar best"><span>4 × DINOv2 ensemble</span><i style="width:84.6%"></i><em>0,846</em></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap two">
-    <div>
-      <h2>Detection: RF-DETR or YOLO?</h2>
-      <p>Measured on the same 56 photos. RF-DETR is twice as slow but its masks are clearly better.</p>
-      <table>
-        <tr><th>Model</th><th>Mask mAP</th><th>Time / frame</th></tr>
-        <tr><td><b>RF-DETR Seg Small</b></td><td class="n"><b>0,557</b></td><td class="n">35,5 ms</td></tr>
-        <tr><td>YOLO26s-Seg</td><td class="n">0,349</td><td class="n">17,6 ms</td></tr>
-      </table>
-    </div>
-    <div>
-      <h2>On different photos</h2>
-      <p>Results on street and everyday photos, outside the training distribution:</p>
-      <table>
-        <tr><th>Metric</th><th>Result</th></tr>
-        <tr><td>Main-group accuracy</td><td class="n">95%</td></tr>
-        <tr><td>Fine-grained type accuracy</td><td class="n">73.3%</td></tr>
-        <tr><td>Fine-grained, with k-NN memory</td><td class="n">84.2%</td></tr>
-        <tr><td>Out-of-distribution detection (AUROC)</td><td class="n">0.82</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap two">
-    <div class="card">
-      <h3>Speed</h3>
-      <ul>
-        <li>Local app with photo upload and live camera (PyTorch, CUDA)</li>
-        <li>~0.3 s per frame (RTX 3060 Laptop)</li>
-        <li>Analysis ~3 FPS, preview 30 FPS</li>
-        <li>~540 MiB of GPU memory</li>
-        <li>Garments are tracked across camera frames</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Data</h3>
-      <ul>
-        <li><a href="https://fashionpedia.github.io/home/">Fashionpedia</a> (Jia et al., ECCV 2020; annotations CC BY 4.0).</li>
-        <li>The team's own contributions: manual labeling and label review, and our own photos and camera footage for testing.</li>
-        <li>No data, images or model weights are published.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Team</h2>
-    <div class="team">
-      <a href="https://github.com/emirhanoguz0">Emirhan Oğuz</a>
-      <a href="https://github.com/Baglare">Batuhan Parıltı</a>
-      <a href="https://github.com/muhammedcanarica">Muhammed Can Arıca</a>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">Code: <a href="https://github.com/emirhanoguz0/clothing-categorization">github.com/emirhanoguz0/clothing-categorization</a></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.webgpu.min.js"></script>
-<script src="demo.js"></script>
+<script src="demo.js?v=3"></script>
 </body>
 </html>
