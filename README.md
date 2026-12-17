@@ -34,7 +34,7 @@ All type-model numbers are on held-out crops (validation 21,866, test 21,743) th
 Two backbones and several training setups were compared on the same data. Averaging four DINOv2 models gave the best result.
 
 ```mermaid
-xychart-beta
+xychart-beta horizontal
   title "Type model, validation macro-F1"
   x-axis ["EffNet-B0 frozen", "DINOv2 frozen", "EffNet-B0 fine-tuned", "DINOv2 + MLP", "DINOv2 fine-tuned", "4 × DINOv2"]
   y-axis "Macro-F1" 0.6 --> 0.9
