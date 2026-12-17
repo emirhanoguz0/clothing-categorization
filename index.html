@@ -60,10 +60,11 @@
   .modes label { cursor: pointer; }
   .modes small { color: var(--gr); }
   .demo-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
-  .stage { position: relative; background: var(--ink); border-radius: 14px; overflow: hidden; min-height: 320px; display: grid; place-items: center; }
+  .stage { position: relative; background: var(--ink); border-radius: 14px; overflow: hidden; }
+  .stage [hidden] { display: none !important; }
   .stage video, .stage img { display: block; width: 100%; height: auto; }
   .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .stage .empty { color: var(--bg); text-align: center; padding: 40px 24px; opacity: .85; }
+  .stage .empty { color: var(--bg); text-align: center; padding: 40px 24px; opacity: .85; min-height: 320px; display: grid; place-items: center; box-sizing: border-box; }
   #demo-status { margin: 10px 0 0; font-size: .9rem; min-height: 1.4em; }
   #demo-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   #demo-results li { border-left: 6px solid var(--ink); padding: 8px 12px; border-radius: 0 10px 10px 0; background: rgba(26,26,26,.05); }
