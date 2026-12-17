@@ -11,7 +11,7 @@
     stage: $("demo-stage"), overlay: $("demo-overlay"), video: $("demo-video"), img: $("demo-img"),
     status: $("demo-status"), results: $("demo-results"), file: $("demo-file"), empty: $("demo-empty"),
   };
-  const state = { meta: null, det: null, types: {}, mode: "fast", source: null, running: false, busy: false, stream: null };
+  const state = { meta: null, det: null, types: {}, mode: "fast", source: null, running: false, busy: false, stream: null, gen: 0 };
 
   ort.env.wasm.wasmPaths = ORT_DIST;
 
@@ -187,20 +187,23 @@
       : "<li>No garment found.</li>";
   }
 
-  const analyze = (src) => exclusive(() => analyzeNow(src));
-  async function analyzeNow(src) {
+  // gen = state.gen when the analysis was requested; Stop/mode change bumps state.gen so stale results are dropped.
+  const analyze = (src) => { const gen = state.gen; return exclusive(() => analyzeNow(src, gen)); };
+  async function analyzeNow(src, gen) {
+    if (gen !== state.gen) return null;
     const [w, h] = dims(src);
-    if (!w || !h) return;
+    if (!w || !h) return null;
     const t0 = performance.now();
     const garments = await detect(src, w, h);
     await classify(src, garments);
+    if (gen !== state.gen) return null;
     draw(garments, w, h);
     return performance.now() - t0;
   }
 
   // ---------- sources ----------
   function stopAll() {
-    state.running = false;
+    state.running = false; state.gen++;
     if (state.stream) { state.stream.getTracks().forEach((t) => t.stop()); state.stream = null; }
     ui.video.pause(); ui.video.removeAttribute("src"); ui.video.srcObject = null; ui.video.load();
     ui.video.hidden = true; ui.img.hidden = true; ui.empty.hidden = false;
@@ -214,13 +217,16 @@
   }
 
   async function loop() {
+    const gen = state.gen;
     let avg = 0;
-    while (state.running) {
+    while (state.running && gen === state.gen) {
       if (ui.video.readyState >= 2 && !ui.video.paused) {
         try {
           const ms = await analyze(ui.video);
-          avg = avg ? avg * 0.8 + ms * 0.2 : ms;
-          status(`${state.meta.modes[state.mode].label} · ${(1000 / avg).toFixed(1)} analyses/s · ${state.det.ep.toUpperCase()}`);
+          if (ms != null) {
+            avg = avg ? avg * 0.8 + ms * 0.2 : ms;
+            status(`${state.meta.modes[state.mode].label} · ${(1000 / avg).toFixed(1)} analyses/s · ${state.det.ep.toUpperCase()}`);
+          }
         } catch (e) { status("Analysis failed: " + e.message); console.error(e); state.running = false; }
       }
       await new Promise((r) => requestAnimationFrame(r));
@@ -250,7 +256,7 @@
       status("Analyzing…");
       try {
         const ms = await analyze(ui.img);
-        status(`${state.meta.modes[state.mode].label} · ${ms.toFixed(0)} ms · ${state.det.ep.toUpperCase()}`);
+        if (ms != null) status(`${state.meta.modes[state.mode].label} · ${ms.toFixed(0)} ms · ${state.det.ep.toUpperCase()}`);
       } catch (e) { status("Analysis failed: " + e.message); console.error(e); }
     }
   }
@@ -269,11 +275,11 @@
   document.querySelectorAll('input[name="demo-mode"]').forEach((r) => r.addEventListener("change", async () => {
     state.mode = r.value;
     if (!ui.empty.hidden) {
-      const wasRunning = state.running; state.running = false;
+      const wasRunning = state.running; state.running = false; state.gen++;
       if (!(await prepare())) return;
       if (wasRunning) { state.running = true; loop(); }
       else if (!ui.img.hidden) {
-        try { const ms = await analyze(ui.img); status(`${state.meta.modes[state.mode].label} · ${ms.toFixed(0)} ms · ${state.det.ep.toUpperCase()}`); }
+        try { const ms = await analyze(ui.img); if (ms != null) status(`${state.meta.modes[state.mode].label} · ${ms.toFixed(0)} ms · ${state.det.ep.toUpperCase()}`); }
         catch (e) { status("Analysis failed: " + e.message); console.error(e); }
       }
     }
